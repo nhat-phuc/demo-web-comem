@@ -26,7 +26,7 @@ async function initDB() {
   
   const res = await pool.query('SELECT COUNT(*) AS c FROM products');
   if (parseInt(res.rows[0].c) === 0) {
-    const items = [['p1', 'Sữa Rửa Mặt', 'Mô tả', 180000, 232000, 3, '🧴', 'new'],['p2', 'Toner', 'Mô tả', 250000, 302000, 8, '💧', 'new']];
+    const items = [['p1', 'Sữa Rửa Mặt Cho Da Sạm Nám', 'Làm sạch dịu nhẹ', 180000, 232000, 3, '🧴', 'new'],['p2', 'Toner Sáng Da', 'Cân bằng da', 250000, 302000, 8, '💧', 'new'],['p3', 'Dầu Gội', 'Thảo dược', 270000, 330000, 15, '🧴', 'best']];
     for (let i of items) { await pool.query('INSERT INTO products (id,name,description,price,old_price,drops,icon,category) VALUES ($1,$2,$3,$4,$5,$6,$7,$8)', i); }
   }
   const admin = await pool.query('SELECT id FROM users WHERE email=$1', ['admin@comem.local']);
