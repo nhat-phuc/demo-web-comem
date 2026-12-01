@@ -29,6 +29,7 @@ async function initDB() {
     const items = [['p1', 'Sữa Rửa Mặt Cho Da Sạm Nám', 'Làm sạch dịu nhẹ', 180000, 232000, 3, '🧴', 'new'],['p2', 'Toner Sáng Da', 'Cân bằng da', 250000, 302000, 8, '💧', 'new'],['p3', 'Dầu Gội', 'Thảo dược', 270000, 330000, 15, '🧴', 'best']];
     for (let i of items) { await pool.query('INSERT INTO products (id,name,description,price,old_price,drops,icon,category) VALUES ($1,$2,$3,$4,$5,$6,$7,$8)', i); }
   }
+  
   const admin = await pool.query('SELECT id FROM users WHERE email=$1', ['admin@comem.local']);
   if (admin.rowCount === 0) {
     const hash = bcrypt.hashSync('admin123', 10);
@@ -53,4 +54,4 @@ app.get('/api/me', auth, async (req, res) => { const r = await pool.query('SELEC
 app.get('/api/products', async (req, res) => { const r = await pool.query('SELECT * FROM products WHERE is_active=1'); res.json(r.rows); });
 app.get('/api/admin/stats', auth, adminOnly, async (req, res) => { res.json({revenue:0, totalOrders:0, pendingOrders:0, totalUsers:1, topProducts:[], recentOrders:[]}); });
 
-initDB().then(() => app.listen(PORT, () => console.log('✅ Server chạy')));
+initDB().then(() => app.listen(PORT, () => console.log('✅ Server chạy thành công')));
