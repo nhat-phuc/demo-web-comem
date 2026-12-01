@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cỏ Mềm — Mỹ phẩm thiên nhiên</title>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Quicksand',sans-serif;color:#2f3e2f;background:#fdfdfb;line-height:1.6}
+h1,h2,h3{font-family:'Playfair Display',serif}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+img{display:block;max-width:100%}
+.topbar{background:#2f5a2f;color:#d9e8d9;font-size:.82rem;padding:8px 0;text-align:center}
+.topbar b{color:#fff}
+.header{position:sticky;top:0;background:rgba(253,253,251,.97);backdrop-filter:blur(10px);border-bottom:1px solid #eef2ea;z-index:100}
+.header-inner{display:flex;align-items:center;justify-content:space-between;height:76px;gap:20px}
+.logo{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:#3a6b3a;letter-spacing:-.5px}
+.logo span{color:#8fb88a;font-weight:400;font-style:italic}
+.nav{display:flex;gap:32px}
+.nav a{font-weight:600;font-size:.92rem;color:#4a5a4a;cursor:pointer;transition:.2s;position:relative;padding:4px 0}
+.nav a:hover{color:#3a6b3a}
+.nav a::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:2px;background:#3a6b3a;transition:.25s}
+.nav a:hover::after{width:100%}
+.header-actions{display:flex;gap:10px;align-items:center}
+.icon-btn{width:40px;height:40px;border-radius:50%;background:#f2f7f0;color:#3a6b3a;display:flex;align-items:center;justify-content:center;font-size:1.15rem;position:relative;transition:.2s}
+.icon-btn:hover{background:#e0ecdd}
+.cart-badge{position:absolute;top:-4px;right:-4px;background:#c0392b;color:#fff;border-radius:999px;min-width:18px;height:18px;font-size:.7rem;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.user-greet{font-size:.85rem;color:#3a6b3a;font-weight:600;margin-right:4px}
+.btn{padding:10px 22px;border-radius:999px;font-weight:700;font-size:.88rem;transition:.2s;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.btn-primary{background:#3a6b3a;color:#fff;box-shadow:0 2px 8px rgba(58,107,58,.2)}
+.btn-primary:hover{background:#2f5a2f;transform:translateY(-1px)}
+.btn-ghost{background:#f2f7f0;color:#3a6b3a}
+.btn-ghost:hover{background:#e0ecdd}
+.btn-outline{border:2px solid #3a6b3a;color:#3a6b3a;background:transparent}
+.btn-outline:hover{background:#3a6b3a;color:#fff}
+.hero{position:relative;background:linear-gradient(120deg,#eef5ee 0%,#f8fbf6 50%,#e0ecdd 100%);padding:80px 0 90px;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-80px;right:-80px;width:400px;height:400px;background:radial-gradient(circle,rgba(143,184,138,.2),transparent 70%);border-radius:50%}
+.hero-inner{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center;position:relative}
+.hero-badge{display:inline-block;background:#fff;color:#3a6b3a;padding:6px 16px;border-radius:999px;font-size:.8rem;font-weight:700;margin-bottom:20px;box-shadow:0 2px 10px rgba(58,107,58,.08)}
+.hero h1{font-size:3.2rem;line-height:1.15;color:#2f5a2f;margin-bottom:20px;letter-spacing:-1px}
+.hero h1 em{color:#8fb88a;font-style:italic}
+.hero p{font-size:1.08rem;color:#5a6a5a;margin-bottom:32px;max-width:480px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.hero-visual{position:relative;height:420px;display:flex;align-items:center;justify-content:center}
+.hero-circle{position:absolute;width:360px;height:360px;background:linear-gradient(135deg,#cfe3cf,#a8cfa8);border-radius:50%;opacity:.5}
+.hero-emoji{font-size:14rem;position:relative;z-index:1;filter:drop-shadow(0 10px 30px rgba(58,107,58,.2))}
+.hero-stats{display:flex;gap:36px;margin-top:36px}
+.hero-stat .n{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:#3a6b3a}
+.hero-stat .l{font-size:.82rem;color:#7a8a7a}
+.section{padding:80px 0}
+.section-alt{background:#f7faf5}
+.section-head{text-align:center;margin-bottom:52px}
+.section-eyebrow{color:#8fb88a;font-size:.85rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+.section-title{font-size:2.2rem;color:#2f5a2f;margin-bottom:12px;letter-spacing:-.5px}
+.section-sub{color:#7a8a7a;font-size:1rem;max-width:520px;margin:0 auto}
+.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.product-card{background:#fff;border-radius:20px;overflow:hidden;transition:.3s;display:flex;flex-direction:column;border:1px solid #f0f4ec}
+.product-card:hover{transform:translateY(-6px);box-shadow:0 12px 32px rgba(58,107,58,.12);border-color:#d9e8d9}
+.thumb{height:220px;background:linear-gradient(135deg,#f7faf5,#eef5ee);display:flex;align-items:center;justify-content:center;font-size:4.5rem;cursor:pointer;overflow:hidden;position:relative}
+.product-thumb-img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.product-card:hover .product-thumb-img{transform:scale(1.05)}
+.badge-sale{position:absolute;top:12px;left:12px;background:#c0392b;color:#fff;padding:3px 10px;border-radius:999px;font-size:.72rem;font-weight:700}
+.info{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.info h3{font-family:'Quicksand',sans-serif;font-size:.98rem;font-weight:600;color:#2f3e2f;line-height:1.35;min-height:2.6em}
+.price{color:#c0392b;font-weight:700;font-size:1.15rem;font-family:'Playfair Display',serif}
+.price-old{color:#b0b8b0;text-decoration:line-through;font-size:.85rem;margin-left:8px;font-weight:400;font-family:'Quicksand',sans-serif}
+.card-actions{margin-top:auto;display:flex;gap:8px;padding-top:6px}
+.card-actions button{flex:1;padding:9px;border-radius:10px;font-size:.84rem;font-weight:700;transition:.2s}
+.btn-add{background:#3a6b3a;color:#fff}
+.btn-add:hover{background:#2f5a2f}
+.btn-detail{background:#f2f7f0;color:#3a6b3a}
+.btn-detail:hover{background:#e0ecdd}
+.cat-tabs{display:flex;gap:10px;justify-content:center;margin-bottom:40px;flex-wrap:wrap}
+.cat-tab{padding:9px 22px;border-radius:999px;background:#fff;border:1px solid #e0ecdd;color:#5a6a5a;font-weight:600;font-size:.9rem;cursor:pointer;transition:.2s}
+.cat-tab:hover{border-color:#8fb88a}
+.cat-tab.active{background:#3a6b3a;color:#fff;border-color:#3a6b3a}
+.banner{background:linear-gradient(135deg,#2f5a2f,#3a6b3a);color:#fff;padding:60px 0;position:relative;overflow:hidden}
+.banner::before{content:'🌿';position:absolute;font-size:20rem;opacity:.05;right:-40px;top:-40px}
+.banner-inner{display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap;position:relative}
+.banner h2{font-size:2rem;margin-bottom:10px;color:#fff}
+.banner p{color:#d9e8d9;font-size:1rem;max-width:500px}
+.banner .btn{background:#fff;color:#2f5a2f}
+.community-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.card{background:#fff;border-radius:20px;overflow:hidden;border:1px solid #f0f4ec;transition:.3s}
+.card:hover{transform:translateY(-4px);box-shadow:0 10px 28px rgba(58,107,58,.1)}
+.card-img{height:180px;background:linear-gradient(135deg,#cfe3cf,#a8cfa8);display:flex;align-items:center;justify-content:center;font-size:4.5rem}
+.card-body{padding:22px}
+.card-body h3{font-size:1.1rem;color:#2f5a2f;margin-bottom:8px;font-family:'Quicksand',sans-serif;font-weight:700}
+.card-body p{font-size:.9rem;color:#7a8a7a;line-height:1.6}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.testi{background:#fff;border-radius:20px;padding:28px;border:1px solid #f0f4ec;position:relative}
+.testi::before{content:'"';position:absolute;top:10px;right:24px;font-family:'Playfair Display',serif;font-size:5rem;color:#e0ecdd;line-height:1}
+.testi .stars{color:#f0b429;font-size:1rem;margin-bottom:12px}
+.testi p{font-size:.92rem;color:#5a6a5a;margin-bottom:16px;font-style:italic;position:relative;z-index:1}
+.testi .author{display:flex;align-items:center;gap:10px}
+.testi .avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#cfe3cf,#8fb88a);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.9rem}
+.testi .name{font-weight:700;font-size:.9rem;color:#2f5a2f}
+.testi .role{font-size:.78rem;color:#9aaa9a}
+.about-box{background:#fff;border-radius:24px;padding:50px;border:1px solid #f0f4ec;text-align:center;max-width:800px;margin:0 auto}
+.about-box p{color:#5a6a5a;font-size:1.02rem;line-height:1.8}
+.footer{background:#243f24;color:#b8ccb8;padding:60px 0 24px;margin-top:20px}
+.footer-inner{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
+.footer h4{color:#fff;margin-bottom:16px;font-family:'Quicksand',sans-serif;font-size:1rem}
+.footer p,.footer a{font-size:.88rem;color:#b8ccb8;display:block;margin-bottom:8px;transition:.2s}
+.footer a:hover{color:#fff}
+.footer .logo{color:#fff;margin-bottom:12px;font-size:1.4rem}
+.footer .logo span{color:#8fb88a}
+.copyright{text-align:center;padding-top:28px;margin-top:28px;border-top:1px solid rgba(255,255,255,.1);font-size:.82rem;color:#8aaa8a}
+.modal-mask{position:fixed;inset:0;background:rgba(20,40,20,.5);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:200;padding:20px}
+.modal-mask.show{display:flex}
+.modal{background:#fff;border-radius:24px;padding:32px;max-width:460px;width:100%;max-height:90vh;overflow:auto;position:relative}
+.modal h2{color:#2f5a2f;margin-bottom:20px;text-align:center;font-size:1.5rem}
+.modal input,.modal select,.modal textarea{width:100%;padding:12px 15px;border:1.5px solid #e0ecdd;border-radius:12px;margin-bottom:12px;font-family:inherit;font-size:.94rem;transition:.2s}
+.modal input:focus,.modal select:focus{outline:none;border-color:#3a6b3a;background:#fafdf8}
+.modal .btn{width:100%;padding:12px;margin-top:6px;justify-content:center}
+.modal .switch{text-align:center;margin-top:14px;font-size:.88rem;color:#7a8a7a}
+.modal .switch a{color:#3a6b3a;font-weight:700;cursor:pointer}
+.modal .close{position:absolute;top:14px;right:18px;font-size:1.6rem;color:#b0b8b0;background:none;line-height:1}
+.error-msg{color:#c0392b;font-size:.88rem;text-align:center;margin-bottom:10px;min-height:1.2em}
+.cart-drawer{position:fixed;top:0;right:-440px;width:420px;max-width:92vw;height:100vh;background:#fff;box-shadow:-8px 0 40px rgba(0,0,0,.15);z-index:250;transition:right .35s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column}
+.cart-drawer.open{right:0}
+.cart-head{padding:22px;border-bottom:1px solid #eef2ea;display:flex;justify-content:space-between;align-items:center}
+.cart-head h3{color:#2f5a2f;font-size:1.3rem}
+.cart-body{flex:1;overflow:auto;padding:20px}
+.cart-item{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid #f5f8f3;align-items:center}
+.cart-item .ci-icon{font-size:2rem;width:52px;height:52px;display:flex;align-items:center;justify-content:center;background:#f7faf5;border-radius:12px;flex-shrink:0}
+.cart-item .ci-info{flex:1}
+.cart-item .ci-info h4{font-size:.92rem;margin-bottom:3px;font-family:'Quicksand',sans-serif;font-weight:600}
+.cart-item .ci-info .price{font-size:.92rem;font-family:'Quicksand',sans-serif}
+.qty-ctrl{display:flex;align-items:center;gap:8px}
+.qty-ctrl button{width:28px;height:28px;border-radius:8px;background:#f2f7f0;color:#3a6b3a;font-weight:700;transition:.2s}
+.qty-ctrl button:hover{background:#e0ecdd}
+.qty-ctrl span{font-weight:700;min-width:20px;text-align:center;font-size:.9rem}
+.cart-foot{padding:22px;border-top:1px solid #eef2ea}
+.cart-foot .total{display:flex;justify-content:space-between;font-weight:700;font-size:1.15rem;margin-bottom:16px}
+.cart-empty{text-align:center;color:#b0b8b0;padding:60px 20px}
+.cart-empty .big{font-size:3rem;margin-bottom:12px}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
+.detail-img{height:440px;background:linear-gradient(135deg,#f7faf5,#eef5ee);border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:9rem;overflow:hidden}
+.detail-img img{width:100%;height:100%;object-fit:cover}
+.detail-info .eyebrow{color:#8fb88a;font-size:.82rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+.detail-info h1{font-size:2.2rem;color:#2f5a2f;margin-bottom:16px;line-height:1.2}
+.detail-info .desc{color:#5a6a5a;margin-bottom:24px;font-size:1rem;line-height:1.7}
+.detail-info .big-price{font-size:2rem;color:#c0392b;font-weight:700;margin-bottom:24px;font-family:'Playfair Display',serif}
+.detail-info .drops-info{background:linear-gradient(135deg,#eef5ee,#e0ecdd);padding:16px 20px;border-radius:14px;margin-bottom:28px;font-size:.95rem;color:#3a6b3a;font-weight:600}
+.detail-info .stock-info{color:#7a8a7a;font-size:.88rem;margin-bottom:20px}
+.garden-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.tree-card{background:#fff;border:1px solid #f0f4ec;border-radius:20px;padding:24px;text-align:center;transition:.25s}
+.tree-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(58,107,58,.08)}
+.tree-card .tree-icon{font-size:4rem;margin-bottom:10px}
+.tree-card h3{color:#2f5a2f;margin-bottom:4px;font-family:'Quicksand',sans-serif;font-weight:700;font-size:1.05rem}
+.tree-card .stage-name{font-size:.88rem;color:#8fb88a;margin-bottom:12px;font-weight:600}
+.progress{background:#f2f7f0;border-radius:999px;height:10px;overflow:hidden;margin-bottom:16px}
+.progress-bar{background:linear-gradient(90deg,#8fb88a,#3a6b3a);height:100%;transition:width .4s;border-radius:999px}
+.tree-card .btn{width:100%;padding:10px;border-radius:10px;font-size:.88rem;font-weight:700;justify-content:center}
+.tree-card .btn-water{background:#3a6b3a;color:#fff}
+.tree-card .btn-water:disabled{background:#d5ddd5;color:#8a9a8a;cursor:not-allowed}
+.tree-card .btn-del{background:#fdecec;color:#c0392b;margin-top:8px}
+.garden-stats{display:flex;justify-content:center;gap:32px;margin-bottom:36px;flex-wrap:wrap}
+.garden-stat{background:#fff;border:1px solid #f0f4ec;border-radius:16px;padding:16px 28px;text-align:center}
+.garden-stat .n{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:#3a6b3a}
+.garden-stat .l{font-size:.82rem;color:#8a9a8a}
+.order-card{background:#fff;border:1px solid #f0f4ec;border-radius:18px;padding:22px;margin-bottom:16px;transition:.2s}
+.order-card:hover{border-color:#d9e8d9}
+.order-card .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px}
+.order-card .oid{font-weight:700;color:#2f5a2f;font-size:1.05rem}
+.order-card .items{font-size:.9rem;color:#5a6a5a;margin-bottom:14px}
+.status-badge{padding:4px 12px;border-radius:999px;font-size:.78rem;font-weight:700}
+.status-pending{background:#fff4e0;color:#b7791f}
+.status-confirmed{background:#e6f5e6;color:#2f5a2f}
+.status-cancelled{background:#fdecec;color:#c0392b}
+.profile-section{max-width:760px;margin:0 auto}
+.form-card{background:#fff;border:1px solid #f0f4ec;border-radius:20px;padding:28px;margin-bottom:20px}
+.form-card h3{color:#2f5a2f;margin-bottom:18px;font-family:'Quicksand',sans-serif;font-weight:700;font-size:1.1rem}
+.form-card input{width:100%;padding:12px 15px;border:1.5px solid #e0ecdd;border-radius:12px;margin-bottom:12px;font-family:inherit;font-size:.94rem}
+.form-card input:focus{outline:none;border-color:#3a6b3a}
+.log-row{padding:12px 0;border-bottom:1px solid #f5f8f3;font-size:.9rem;color:#5a6a5a}
+.log-row:last-child{border-bottom:none}
+.log-row .t{font-size:.78rem;color:#b0b8b0;margin-top:3px}
+.admin-layout{display:grid;grid-template-columns:240px 1fr;gap:28px;align-items:start}
+.admin-sidebar{background:#fff;border:1px solid #f0f4ec;border-radius:20px;padding:20px;position:sticky;top:100px}
+.admin-sidebar h3{font-family:'Quicksand',sans-serif;font-size:.82rem;color:#8a9a8a;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:14px;padding-left:12px}
+.admin-nav-item{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;cursor:pointer;font-weight:600;font-size:.92rem;color:#5a6a5a;transition:.2s;margin-bottom:4px}
+.admin-nav-item:hover{background:#f7faf5;color:#3a6b3a}
+.admin-nav-item.active{background:#3a6b3a;color:#fff}
+.admin-main{min-height:500px}
+.admin-toolbar{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.admin-toolbar select,.admin-toolbar input{padding:9px 14px;border:1.5px solid #e0ecdd;border-radius:10px;font-family:inherit;font-size:.9rem}
+.admin-table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:.88rem;border:1px solid #f0f4ec}
+.admin-table th,.admin-table td{padding:13px 14px;text-align:left;border-bottom:1px solid #f5f8f3}
+.admin-table th{background:#f7faf5;color:#2f5a2f;font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.5px}
+.admin-table tr:last-child td{border-bottom:none}
+.admin-table tr:hover td{background:#fafdf8}
+.admin-actions{display:flex;gap:5px;flex-wrap:wrap}
+.admin-actions button,.admin-actions label{padding:6px 11px;border-radius:8px;font-size:.78rem;font-weight:600;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:4px}
+.btn-confirm{background:#3a6b3a;color:#fff}
+.btn-confirm:hover{background:#2f5a2f}
+.btn-cancel{background:#fdecec;color:#c0392b}
+.btn-cancel:hover{background:#fbd9d9}
+.btn-upload{background:#f2f7f0;color:#3a6b3a}
+.btn-upload:hover{background:#e0ecdd}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:28px}
+.stat-card{background:#fff;border:1px solid #f0f4ec;border-radius:16px;padding:22px;text-align:center;position:relative;overflow:hidden}
+.stat-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,#8fb88a,#3a6b3a)}
+.stat-card .num{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:700;color:#3a6b3a;line-height:1.2}
+.stat-card .lbl{font-size:.8rem;color:#8a9a8a;margin-top:6px;font-weight:600}
+.stat-card .ico{font-size:1.5rem;margin-bottom:8px}
+.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(120px);background:#2f5a2f;color:#fff;padding:14px 28px;border-radius:999px;font-weight:600;z-index:300;transition:transform .35s;max-width:90vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+@media(max-width:1024px){
+  .product-grid{grid-template-columns:repeat(3,1fr)}
+  .hero-inner{grid-template-columns:1fr;text-align:center}
+  .hero h1{font-size:2.4rem}
+  .hero-visual{display:none}
+  .hero-stats{justify-content:center}
+  .admin-layout{grid-template-columns:1fr}
+  .admin-sidebar{position:static;display:flex;gap:8px;overflow-x:auto;padding:12px}
+  .admin-sidebar h3{display:none}
+  .admin-nav-item{white-space:nowrap;margin-bottom:0}
+}
+@media(max-width:768px){
+  .product-grid{grid-template-columns:repeat(2,1fr)}
+  .community-grid,.footer-inner,.garden-grid,.stats-grid,.testi-grid,.dash-grid{grid-template-columns:1fr}
+  .nav{display:none}
+  .hero h1{font-size:1.9rem}
+  .hero{padding:50px 0}
+  .detail-grid{grid-template-columns:1fr}
+  .detail-img{height:280px;font-size:6rem}
+  .section{padding:50px 0}
+  .section-title{font-size:1.7rem}
+  .footer-inner{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div class="topbar">🌿 Miễn phí vận chuyển cho đơn từ <b>500.000đ</b> — Tặng <b>5 lượt tưới</b> khi đăng ký tài khoản</div>
+<header class="header">
+  <div class="container header-inner">
+    <a href="#" class="logo" onclick="showPage('home');return false">Cỏ Mềm <span>Homelab</span></a>
+    <nav class="nav">
+      <a onclick="showPage('home')">Trang chủ</a>
+      <a onclick="scrollToId('products')">Sản phẩm</a>
+      <a onclick="scrollToId('community')">Cộng đồng</a>
+      <a onclick="showPage('garden')">Khu vườn</a>
+      <a onclick="showPage('myorders')">Đơn hàng</a>
+    </nav>
+    <div class="header-actions" id="headerActions"></div>
+  </div>
+</header>
+<main id="app"></main>
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="logo">Cỏ Mềm <span>Homelab</span></div>
+        <p>Mỹ phẩm thiên nhiên an toàn, tối thiểu phụ gia. Thành lập năm 2015 bởi đội ngũ Dược sĩ tâm huyết với nguyên liệu Việt Nam.</p>
+      </div>
+      <div><h4>Sản phẩm</h4><a onclick="scrollToId('products')">Tất cả sản phẩm</a><a>Sản phẩm mới</a><a>Bán chạy</a><a>Khuyến mãi</a></div>
+      <div><h4>Hỗ trợ</h4><a>Chính sách đổi trả</a><a>Chính sách vận chuyển</a><a>Câu hỏi thường gặp</a><a>Liên hệ</a></div>
+      <div><h4>Kết nối</h4><a>📧 hello@comem.vn</a><a>📞 1900 xxxx</a><a>📍 Hà Nội, Việt Nam</a></div>
+    </div>
+    <div class="copyright">© 2025 Cỏ Mềm. Nguyên mẫu — chưa vận hành thương mại.</div>
+  </div>
+</footer>
+<div class="modal-mask" id="authModal">
+  <div class="modal">
+    <button class="close" onclick="closeAuth()">×</button>
+    <h2 id="authTitle">Đăng nhập</h2>
+    <div class="error-msg" id="authError"></div>
+    <div id="authFields"></div>
+    <button class="btn btn-primary" id="authSubmit" onclick="submitAuth()">Đăng nhập</button>
+    <div class="switch" id="authSwitch"></div>
+  </div>
+</div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-head"><h3>�� Giỏ hàng</h3><button onclick="toggleCart(false)" style="font-size:1.6rem;color:#b0b8b0;line-height:1">×</button></div>
+  <div class="cart-body" id="cartBody"></div>
+  <div class="cart-foot" id="cartFoot"></div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+let state={page:'home',products:[],user:null,cart:JSON.parse(localStorage.getItem('comem_cart')||'[]'),authMode:'login',garden:null,treeTypes:[],stages:[],adminFilter:'',adminTab:'dashboard',searchQ:'',sortBy:'',categoryTab:'',notifCount:0,notifications:[]};
+const $=id=>document.getElementById(id);
+const fmt=n=>Number(n).toLocaleString('vi-VN')+'đ';
+const isImg=s=>typeof s==='string'&&s.startsWith('/images/');
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._timer);t._timer=setTimeout(()=>t.classList.remove('show'),2600)}
+async function api(path,opts={}){const res=await fetch(path,{headers:{'Content-Type':'application/json'},credentials:'same-origin',...opts,body:opts.body?JSON.stringify(opts.body):undefined});const data=await res.json().catch(()=>({}));if(!res.ok)throw new Error(data.error||'Có lỗi');return data}
+function saveCart(){localStorage.setItem('comem_cart',JSON.stringify(state.cart));renderHeader()}
+function productThumb(p,cls){if(isImg(p.icon))return`<div class="${cls}"><img class="product-thumb-img" src="${p.icon}" alt="${p.name}"></div>`;return`<div class="${cls}">${p.icon||'🌿'}</div>`}
+
+function renderHeader(){
+  const c=state.cart.reduce((s,i)=>s+i.qty,0);
+  const el=$('headerActions');
+  const adm=state.user&&state.user.role==='admin';
+  el.innerHTML=`
+    ${adm?`<button class="btn btn-ghost" onclick="showPage('admin')">⚙️ Admin</button>`:''}
+    ${state.user?`
+      <span class="user-greet">👤 ${state.user.name||state.user.email.split('@')[0]}</span>
+      <button class="btn btn-ghost" onclick="showPage('profile')">Tài khoản</button>
+      <button class="btn btn-ghost" onclick="logout()">Thoát</button>
+    `:`
+      <button class="btn btn-primary" onclick="openAuth('login')">Đăng nhập</button>
+      <button class="btn btn-ghost" onclick="openAuth('register')">Đăng ký</button>
+    `}
+    <button class="icon-btn" onclick="showNotifications()">🔔${state.notifCount?`<span class="cart-badge">${state.notifCount}</span>`:''}</button>
+    <button class="icon-btn" onclick="toggleCart(true)">🛒${c?`<span class="cart-badge">${c}</span>`:''}</button>
+  `;
+}
+
+function homeHTML(){return`
+<section class="hero"><div class="container hero-inner">
+  <div>
+    <div class="hero-badge">🌱 Từ 2015 — Nguyên liệu Việt</div>
+    <h1>Mỹ phẩm thiên nhiên <em>an toàn</em>, tối thiểu phụ gia</h1>
+    <p>Thành lập bởi đội ngũ Dược sĩ tâm huyết, Cỏ Mềm mang đến sản phẩm lành cho da và mái tóc — từ nguyên liệu Việt Nam.</p>
+    <div class="hero-btns"><button class="btn btn-primary" onclick="scrollToId('products')">Khám phá sản phẩm →</button><button class="btn btn-outline" onclick="showPage('garden')">🌱 Khu vườn của bạn</button></div>
+    <div class="hero-stats"><div class="hero-stat"><div class="n">10+</div><div class="l">Năm kinh nghiệm</div></div><div class="hero-stat"><div class="n">50k+</div><div class="l">Khách hàng</div></div><div class="hero-stat"><div class="n">6ha</div><div class="l">Rừng đã trồng</div></div></div>
+  </div>
+  <div class="hero-visual"><div class="hero-circle"></div><div class="hero-emoji">🌿</div></div>
+</div></section>
+<section class="section" id="products"><div class="container">
+  <div class="section-head"><div class="section-eyebrow">Sản phẩm</div><h2 class="section-title">Chọn lành cho da, tốt cho đất</h2><p class="section-sub">Mỗi sản phẩm là một hạt giống — mua hàng nhận lượt tưới, góp phần trồng rừng thật.</p></div>
+  <div class="cat-tabs">
+    <div class="cat-tab ${state.categoryTab===''?'active':''}" onclick="state.categoryTab='';renderHome()">Tất cả</div>
+    <div class="cat-tab ${state.categoryTab==='new'?'active':''}" onclick="state.categoryTab='new';renderHome()">Mới</div>
+    <div class="cat-tab ${state.categoryTab==='best'?'active':''}" onclick="state.categoryTab='best';renderHome()">Bán chạy</div>
+    <div class="cat-tab ${state.categoryTab==='sale'?'active':''}" onclick="state.categoryTab='sale';renderHome()">Sale</div>
+  </div>
+  <div class="admin-toolbar" style="justify-content:flex-end;margin-bottom:20px"><select onchange="state.sortBy=this.value;renderHome()"><option value="">Sắp xếp mặc định</option><option value="price_asc" ${state.sortBy==='price_asc'?'selected':''}>Giá tăng dần</option><option value="price_desc" ${state.sortBy==='price_desc'?'selected':''}>Giá giảm dần</option></select></div>
+  <div class="product-grid" id="grid-all"></div>
+</div></section>
+<section class="banner"><div class="container banner-inner"><div><h2>Mua hàng = Trồng rừng 🌳</h2><p>Mỗi đơn hàng hoàn tất, bạn nhận lượt tưới để nuôi cây trong khu vườn ảo. Khi cây trưởng thành, Cỏ Mềm trồng một cây thật tương ứng.</p></div><button class="btn" onclick="showPage('garden')">🌱 Vào khu vườn</button></div></section>
+<section class="section" id="community"><div class="container"><div class="section-head"><div class="section-eyebrow">Cộng đồng</div><h2 class="section-title">Hoạt động cộng đồng</h2><p class="section-sub">Những dự án Cỏ Mềm đồng hành cùng cộng đồng và môi trường.</p></div><div class="community-grid">
+<article class="card"><div class="card-img">🏫</div><div class="card-body"><h3>Điểm trường Hua Đán - Sơn La</h3><p>Điểm trường thuộc trường phổ thông dân tộc bán trú Tiểu học và THCS Chiềng Muôn, huyện Mường La, tỉnh Sơn La…</p></div></article>
+<article class="card"><div class="card-img">🌳</div><div class="card-body"><h3>Rừng An Lành 2025 — Mầu Thái</h3><p>Cỏ Mềm phối hợp cùng SRD và cộng đồng địa phương triển khai dự án Rừng An Lành 2025: trồng mới 6 hecta cây xanh…</p></div></article>
+<article class="card"><div class="card-img">🤝</div><div class="card-body"><h3>Cỏ Mềm x UPSHIFT — Unitour 2025</h3><p>Đồng hành cùng UPSHIFT VIỆT NAM — Chương trình ươm mầm dự án khởi nghiệp xã hội bởi AIESEC…</p></div></article>
+</div></div></section>
+<section class="section section-alt"><div class="container"><div class="section-head"><div class="section-eyebrow">Khách hàng</div><h2 class="section-title">Họ nói gì về Cỏ Mềm</h2></div><div class="testi-grid">
+<div class="testi"><div class="stars">★★★★★</div><p>Da mình trước hay nổi mụn, dùng sữa rửa mặt Cỏ Mềm 2 tháng thấy da ổn hẳn.</p><div class="author"><div class="avatar">M</div><div><div class="name">Minh Anh</div><div class="role">Hà Nội</div></div></div></div>
+<div class="testi"><div class="stars">★★★★★</div><p>Thích nhất là mua hàng còn được trồng cây. Con mình ngày nào cũng vào tưới cây trong app!</p><div class="author"><div class="avatar">T</div><div><div class="name">Thu Hà</div><div class="role">TP. HCM</div></div></div></div>
+<div class="testi"><div class="stars">★★★★★</div><p>Dầu gội thảo dược dùng 1 tháng tóc bớt rụng hẳn. Sản phẩm Việt chất lượng không thua hàng ngoại.</p><div class="author"><div class="avatar">L</div><div><div class="name">Lan Phương</div><div class="role">Đà Nẵng</div></div></div></div>
+</div></div></section>
+<section class="section"><div class="container"><div class="about-box"><div class="section-eyebrow">Về chúng tôi</div><h2 class="section-title" style="margin-bottom:20px">Cỏ Mềm Homelab</h2><p>Công ty Cổ phần Mỹ phẩm Thiên nhiên Cỏ Mềm được thành lập năm 2015 bởi đội ngũ Dược sĩ có chuyên môn cao, tâm huyết với nguyên liệu Việt Nam và mong muốn đem đến những sản phẩm an toàn chất lượng cho người dùng. Chúng tôi tin rằng làm đẹp không cần đánh đổi — vừa tốt cho da, vừa tốt cho đất.</p></div></div></section>`}
+
+function productCardHTML(p){return`<div class="product-card"><div onclick="showPage('detail','${p.id}')" style="position:relative">${productThumb(p,'thumb')}${p.old_price?`<span class="badge-sale">-${Math.round((1-p.price/p.old_price)*100)}%</span>`:''}</div><div class="info"><h3>${p.name}</h3><div class="price">${fmt(p.price)}${p.old_price?`<span class="price-old">${fmt(p.old_price)}</span>`:''}</div><div class="card-actions"><button class="btn-add" onclick="addToCart('${p.id}')">Thêm giỏ</button><button class="btn-detail" onclick="showPage('detail','${p.id}')">Chi tiết</button></div></div></div>`}
+
+async function renderHome(){
+  $('app').innerHTML=homeHTML();
+  const q=new URLSearchParams();
+  if(state.categoryTab)q.set('category',state.categoryTab);
+  if(state.searchQ)q.set('q',state.searchQ);
+  if(state.sortBy)q.set('sort',state.sortBy);
+  const list=await api('/api/products?'+q.toString());
+  $('grid-all').innerHTML=list.length?list.map(p=>productCardHTML(p)).join(''):'<p style="grid-column:1/-1;text-align:center;color:#b0b8b0;padding:40px">Không có sản phẩm</p>';
+}
+
+async function renderDetail(id){const p=await api('/api/products/'+id);const thumb=isImg(p.icon)?`<div class="detail-img" style="padding:0"><img src="${p.icon}" alt="${p.name}"></div>`:`<div class="detail-img">${p.icon||'🌿'}</div>`;$('app').innerHTML=`<section class="section"><div class="container"><button class="btn btn-ghost" onclick="showPage('home')" style="margin-bottom:24px">← Quay lại</button><div class="detail-grid">${thumb}<div class="detail-info"><div class="eyebrow">Sản phẩm Cỏ Mềm</div><h1>${p.name}</h1><div class="desc">${p.description||''}</div><div class="big-price">${fmt(p.price)} ${p.old_price?`<span class="price-old" style="font-size:1.1rem">${fmt(p.old_price)}</span>`:''}</div><div class="drops-info">💧 Mua sản phẩm này nhận <b>+${p.drops} lượt tưới</b> cho khu vườn</div>${p.stock!==undefined?`<div class="stock-info">Còn lại: <b>${p.stock}</b> sản phẩm</div>`:''}<button class="btn btn-primary" style="padding:14px 36px;font-size:1rem" onclick="addToCart('${p.id}')">🛒 Thêm vào giỏ hàng</button></div></div></div></section>`}
+
+async function renderGarden(){if(!state.user){$('app').innerHTML=`<section class="section"><div class="container" style="text-align:center;padding:80px 0"><div style="font-size:4rem;margin-bottom:16px">🌱</div><h2 class="section-title">Khu vườn của bạn</h2><p class="section-sub" style="margin-bottom:28px">Đăng nhập để gieo hạt và chăm sóc khu vườn.</p><button class="btn btn-primary" onclick="openAuth('login')">Đăng nhập ngay</button></div></section>`;return}const data=await api('/api/garden');state.garden=data;state.treeTypes=data.types;state.stages=data.stages;$('app').innerHTML=`<section class="section"><div class="container"><div class="section-head"><div class="section-eyebrow">Khu vườn</div><h2 class="section-title">🌱 Khu Vườn Của Bạn</h2><p class="section-sub">Tưới cây mỗi ngày để cây lớn — cây trưởng thành, Cỏ Mềm trồng cây thật.</p></div><div class="garden-stats"><div class="garden-stat"><div class="n">💧 ${data.drops}</div><div class="l">Lượt tưới</div></div><div class="garden-stat"><div class="n">⭐ ${data.points}</div><div class="l">Điểm</div></div><div class="garden-stat"><div class="n">🌳 ${data.trees.length}</div><div class="l">Cây đang trồng</div></div></div><div class="garden-grid">${data.trees.length?data.trees.map(t=>treeCardHTML(t)).join(''):'<div style="grid-column:1/-1;text-align:center;padding:40px;color:#b0b8b0"><div style="font-size:3rem;margin-bottom:12px">🌰</div>Bạn chưa có cây nào. Hãy gieo hạt đầu tiên!</div>'}</div><div style="text-align:center;margin-top:36px"><button class="btn btn-primary" style="padding:14px 32px" onclick="openPlantModal()">🌰 Gieo hạt giống mới</button></div></div></section>`}
+function treeCardHTML(t){const stage=state.stages[t.stage_index]||state.stages[0];const type=state.treeTypes.find(x=>x.key===t.tree_type)||{icon:'🌳'};const pct=Math.min(100,Math.round((t.water_in_stage/stage.need)*100));const done=t.stage_index>=state.stages.length-1&&t.water_in_stage>=stage.need;return`<div class="tree-card"><div class="tree-icon">${type.icon}</div><h3>${t.tree_name}</h3><div class="stage-name">${stage.name} — ${t.water_in_stage}/${stage.need} giọt</div><div class="progress"><div class="progress-bar" style="width:${pct}%"></div></div><button class="btn btn-water" ${done?'disabled':''} onclick="waterTree(${t.id})">💧 Tưới nước</button>${!t.completed_at?`<button class="btn btn-del" onclick="deleteTree(${t.id})">🗑 Xóa</button>`:''}</div>`}
+async function waterTree(id){try{const r=await api(`/api/garden/${id}/water`,{method:'POST'});toast(r.message);renderGarden()}catch(e){toast('❌ '+e.message)}}
+async function deleteTree(id){if(!confirm('Xóa cây này?'))return;try{await api(`/api/garden/${id}`,{method:'DELETE'});toast('Đã xóa');renderGarden()}catch(e){toast('❌ '+e.message)}}
+function openPlantModal(){const opts=state.treeTypes.map(t=>`<option value="${t.key}">${t.icon} ${t.name} — ${t.desc}</option>`).join('');const mask=document.createElement('div');mask.className='modal-mask show';mask.innerHTML=`<div class="modal"><button class="close" onclick="this.closest('.modal-mask').remove()">×</button><h2>🌰 Gieo hạt giống</h2><select id="plantType">${opts}</select><input id="plantName" placeholder="Đặt tên cho cây (1-40 ký tự)" maxlength="40"><button class="btn btn-primary" onclick="plantTree(this)">Gieo hạt</button></div>`;document.body.appendChild(mask)}
+async function plantTree(btn){const tree_type=$('plantType').value;const tree_name=$('plantName').value.trim();if(!tree_name)return toast('Vui lòng đặt tên cho cây');btn.disabled=true;try{await api('/api/garden',{method:'POST',body:{tree_type,tree_name}});btn.closest('.modal-mask').remove();toast('🌰 Đã gieo hạt!');renderGarden()}catch(e){toast('❌ '+e.message);btn.disabled=false}}
+
+async function renderMyOrders(){if(!state.user){$('app').innerHTML=`<section class="section"><div class="container" style="text-align:center;padding:80px 0"><h2 class="section-title">Vui lòng đăng nhập</h2><button class="btn btn-primary" style="margin-top:20px" onclick="openAuth('login')">Đăng nhập</button></div></section>`;return}const orders=await api('/api/orders');$('app').innerHTML=`<section class="section"><div class="container" style="max-width:900px"><div class="section-head"><div class="section-eyebrow">Đơn hàng</div><h2 class="section-title">📦 Đơn Hàng Của Tôi</h2></div>${orders.length?orders.map(o=>`<div class="order-card"><div class="head"><span class="oid">Đơn #${o.id}</span><span class="status-badge status-${o.status}">${o.status==='pending'?'Chờ xác nhận':o.status==='confirmed'?'Đã xác nhận':'Đã hủy'}</span></div><div class="items">Tổng: <b style="color:#c0392b">${fmt(o.total)}</b> &nbsp;·&nbsp; +${o.total_drops} lượt tưới</div><div style="font-size:.82rem;color:#b0b8b0;margin-bottom:12px">${o.created_at||''}</div>${o.status==='pending'?`<button class="btn btn-primary" onclick="confirmMyOrder(${o.id})">✓ Xác nhận thanh toán</button>`:''}<button class="btn btn-ghost" style="margin-left:8px" onclick="viewOrderDetail(${o.id})">Chi tiết</button></div>`).join(''):'<div style="text-align:center;padding:60px;color:#b0b8b0"><div style="font-size:3rem;margin-bottom:12px">📦</div>Chưa có đơn hàng nào</div>'}</div></section>`}
+async function confirmMyOrder(id){try{const r=await api(`/api/orders/${id}/confirm`,{method:'POST'});toast(`✅ Đã xác nhận! +${r.drops_added} lượt tưới`);renderMyOrders()}catch(e){toast('❌ '+e.message)}}
+async function viewOrderDetail(id){const o=await api('/api/orders/'+id);const mask=document.createElement('div');mask.className='modal-mask show';mask.innerHTML=`<div class="modal" style="max-width:600px"><button class="close" onclick="this.closest('.modal-mask').remove()">×</button><h2>Đơn #${o.id}</h2><div style="font-size:.9rem;color:#5a6a5a;margin-bottom:16px;line-height:1.8"><b>Người nhận:</b> ${o.shipping_name||''}<br><b>SĐT:</b> ${o.shipping_phone||''}<br><b>Địa chỉ:</b> ${o.shipping_address||''}<br><b>Thanh toán:</b> ${o.payment_method}</div>${o.items.map(i=>`<div class="cart-item"><div class="ci-info"><h4>${i.product_name}</h4><div style="font-size:.85rem;color:#b0b8b0">${fmt(i.price)} × ${i.qty}</div></div><div style="font-weight:700;color:#c0392b">${fmt(i.price*i.qty)}</div></div>`).join('')}<div style="text-align:right;font-weight:700;font-size:1.15rem;margin-top:16px;color:#c0392b;font-family:'Playfair Display',serif">Tổng: ${fmt(o.total)}</div></div>`;document.body.appendChild(mask)}
+
+async function renderProfile(){if(!state.user){$('app').innerHTML=`<section class="section"><div class="container" style="text-align:center;padding:80px 0"><h2 class="section-title">Vui lòng đăng nhập</h2><button class="btn btn-primary" style="margin-top:20px" onclick="openAuth('login')">Đăng nhập</button></div></section>`;return}const u=await api('/api/me');const logs=await api('/api/me/logs');$('app').innerHTML=`<section class="section"><div class="container profile-section"><div class="section-head"><div class="section-eyebrow">Tài khoản</div><h2 class="section-title">👤 Hồ Sơ Cá Nhân</h2></div><div class="form-card"><h3>Thông tin cơ bản</h3><input id="pfName" placeholder="Họ tên" value="${u.name||''}"><input id="pfPhone" placeholder="Số điện thoại" value="${u.phone||''}"><input id="pfAddress" placeholder="Địa chỉ" value="${u.address||''}"><button class="btn btn-primary" onclick="saveProfile()">Lưu thay đổi</button></div><div class="form-card"><h3>🔒 Đổi mật khẩu</h3><input id="pfOld" type="password" placeholder="Mật khẩu cũ"><input id="pfNew" type="password" placeholder="Mật khẩu mới (tối thiểu 6 ký tự)"><button class="btn btn-primary" onclick="changePassword()">Đổi mật khẩu</button></div><div class="form-card"><h3>📜 Lịch sử hoạt động</h3>${logs.length?logs.map(l=>`<div class="log-row">${l.text}<div class="t">${l.created_at}</div></div>`).join(''):'<p style="color:#b0b8b0">Chưa có hoạt động</p>'}</div></div></section>`}
+async function saveProfile(){try{await api('/api/me',{method:'PUT',body:{name:$('pfName').value,phone:$('pfPhone').value,address:$('pfAddress').value}});toast('✅ Đã lưu hồ sơ');state.user=await api('/api/me');renderHeader()}catch(e){toast('❌ '+e.message)}}
+async function changePassword(){try{await api('/api/me/password',{method:'POST',body:{old_password:$('pfOld').value,new_password:$('pfNew').value}});toast('✅ Đã đổi mật khẩu');$('pfOld').value='';$('pfNew').value=''}catch(e){toast('❌ '+e.message)}}
+
+/* ============ NOTIFICATIONS ============ */
+async function loadNotifications(){
+  if(!state.user){state.notifCount=0;return}
+  try{
+    state.notifications=await api('/api/notifications');
+    state.notifCount=state.notifications.filter(n=>n.level==='notify').length;
+    renderHeader();
+  }catch{}
+}
+async function showNotifications(){
+  if(!state.user){toast('Vui lòng đăng nhập');return}
+  await loadNotifications();
+  const mask=document.createElement('div');mask.className='modal-mask show';
+  mask.innerHTML=`<div class="modal" style="max-width:520px"><button class="close" onclick="this.closest('.modal-mask').remove()">×</button><h2>🔔 Thông báo</h2>
+    ${state.notifications.length?state.notifications.map(n=>`<div class="log-row" style="${n.level==='notify'?'background:#f0f7ee;border-radius:8px;padding:12px;margin-bottom:8px':''}">${n.text}<div class="t">${n.created_at}</div></div>`).join(''):'<p style="text-align:center;color:#b0b8b0;padding:30px">Không có thông báo</p>'}
+    ${state.notifCount?`<button class="btn btn-ghost" style="width:100%;margin-top:12px" onclick="markRead()">Đánh dấu đã đọc</button>`:''}
+  </div>`;
+  document.body.appendChild(mask);
+}
+async function markRead(){
+  try{await api('/api/notifications/read',{method:'POST'});state.notifCount=0;renderHeader();document.querySelector('.modal-mask.show')?.remove();toast('Đã đánh dấu đã đọc')}catch(e){toast('❌ '+e.message)}
+}
+
+/* ============ ADMIN (layout mới) ============ */
+async function renderAdmin(){
+  if(!state.user||state.user.role!=='admin'){$('app').innerHTML=`<section class="section"><div class="container" style="text-align:center;padding:80px 0"><h2 class="section-title" style="color:#c0392b">Không có quyền</h2></div></section>`;return}
+  const menu=[
+    ['dashboard','📊','Tổng quan'],
+    ['orders','📦','Đơn hàng'],
+    ['products','🛍','Sản phẩm'],
+    ['users','👥','Người dùng']
+  ];
+  $('app').innerHTML=`<section class="section"><div class="container">
+    <div class="section-head" style="text-align:left;margin-bottom:32px"><div class="section-eyebrow">Quản trị</div><h2 class="section-title" style="margin-bottom:0">⚙️ Admin Panel</h2></div>
+    <div class="admin-layout">
+      <aside class="admin-sidebar">
+        <h3>Menu</h3>
+        ${menu.map(m=>`<div class="admin-nav-item ${state.adminTab===m[0]?'active':''}" onclick="state.adminTab='${m[0]}';renderAdmin()"><span>${m[1]}</span> ${m[2]}</div>`).join('')}
+      </aside>
+      <div class="admin-main" id="adminContent">Đang tải...</div>
+    </div>
+  </div></section>`;
+  if(state.adminTab==='dashboard')await renderAdminDashboard();
+  else if(state.adminTab==='orders')await renderAdminOrders();
+  else if(state.adminTab==='products')await renderAdminProducts();
+  else if(state.adminTab==='users')await renderAdminUsers();
+}
+
+async function renderAdminDashboard(){
+  const s=await api('/api/admin/stats');
+  $('adminContent').innerHTML=`
+    <div class="stats-grid">
+      <div class="stat-card"><div class="ico">💰</div><div class="num">${fmt(s.revenue)}</div><div class="lbl">Doanh thu</div></div>
+      <div class="stat-card"><div class="ico">📦</div><div class="num">${s.totalOrders}</div><div class="lbl">Tổng đơn</div></div>
+      <div class="stat-card"><div class="ico">⏳</div><div class="num">${s.pendingOrders}</div><div class="lbl">Chờ xác nhận</div></div>
+      <div class="stat-card"><div class="ico">👥</div><div class="num">${s.totalUsers}</div><div class="lbl">Người dùng</div></div>
+    </div>
+    <div class="dash-grid">
+      <div class="form-card"><h3>🏆 Top sản phẩm bán chạy</h3>${s.topProducts.length?s.topProducts.map((t,i)=>`<div class="log-row"><b>${i+1}.</b> ${t.product_name} — <b style="color:#3a6b3a">${t.sold}</b> đã bán</div>`).join(''):'<p style="color:#b0b8b0">Chưa có dữ liệu</p>'}</div>
+      <div class="form-card"><h3>🕐 Đơn gần đây</h3>${s.recentOrders.length?s.recentOrders.map(o=>`<div class="log-row"><b>#${o.id}</b> — ${o.user_email}<br><span style="color:#c0392b;font-weight:700">${fmt(o.total)}</span> <span class="status-badge status-${o.status}" style="margin-left:6px">${o.status==='pending'?'Chờ':o.status==='confirmed'?'Đã xác nhận':'Đã hủy'}</span></div>`).join(''):'<p style="color:#b0b8b0">Chưa có đơn</p>'}</div>
+    </div>`;
+}
+
+async function renderAdminOrders(){
+  const data=await api('/api/admin/orders'+(state.adminFilter?`?status=${state.adminFilter}`:''));
+  $('adminContent').innerHTML=`
+    <div class="admin-toolbar">
+      <select onchange="state.adminFilter=this.value;renderAdminOrders()">
+        <option value="">Tất cả trạng thái</option>
+        <option value="pending" ${state.adminFilter==='pending'?'selected':''}>Chờ xác nhận</option>
+        <option value="confirmed" ${state.adminFilter==='confirmed'?'selected':''}>Đã xác nhận</option>
+        <option value="cancelled" ${state.adminFilter==='cancelled'?'selected':''}>Đã hủy</option>
+      </select>
+      <button class="btn btn-ghost" onclick="renderAdminOrders()">🔄 Làm mới</button>
+    </div>
+    <div style="overflow-x:auto"><table class="admin-table"><thead><tr><th>Mã</th><th>Khách hàng</th><th>Tổng tiền</th><th>Lượt tưới</th><th>Trạng thái</th><th>Ngày</th><th>Hành động</th></tr></thead><tbody>
+    ${data.length?data.map(o=>`<tr>
+      <td><b>#${o.id}</b></td>
+      <td>${o.user_email}<br><small style="color:#b0b8b0">${o.shipping_name||''}</small></td>
+      <td style="color:#c0392b;font-weight:700">${fmt(o.total)}</td>
+      <td>+${o.total_drops}</td>
+      <td><span class="status-badge status-${o.status}">${o.status==='pending'?'Chờ':o.status==='confirmed'?'Đã xác nhận':'Đã hủy'}</span></td>
+      <td><small>${(o.created_at||'').slice(0,16)}</small></td>
+      <td><div class="admin-actions"><button class="btn-ghost" onclick="adminViewOrder(${o.id})" title="Xem">👁</button>${o.status==='pending'?`<button class="btn-confirm" onclick="adminConfirm(${o.id})" title="Xác nhận">✓</button><button class="btn-cancel" onclick="adminCancel(${o.id})" title="Hủy">✕</button>`:''}</div></td>
+    </tr>`).join(''):'<tr><td colspan="7" style="text-align:center;color:#b0b8b0;padding:40px">Không có đơn hàng</td></tr>'}
+    </tbody></table></div>`;
+}
+
+async function adminViewOrder(id){
+  const o=await api('/api/admin/orders/'+id);
+  const mask=document.createElement('div');mask.className='modal-mask show';
+  mask.innerHTML=`<div class="modal" style="max-width:600px"><button class="close" onclick="this.closest('.modal-mask').remove()">×</button><h2>Đơn #${o.id}</h2><div style="font-size:.9rem;color:#5a6a5a;margin-bottom:16px;line-height:1.8"><b>Khách:</b> ${o.user_email}<br><b>Người nhận:</b> ${o.shipping_name||''}<br><b>SĐT:</b> ${o.shipping_phone||''}<br><b>Địa chỉ:</b> ${o.shipping_address||''}</div>${o.items.map(i=>`<div class="cart-item"><div class="ci-info"><h4>${i.product_name}</h4><div style="font-size:.85rem;color:#b0b8b0">${fmt(i.price)} × ${i.qty}</div></div><div style="font-weight:700;color:#c0392b">${fmt(i.price*i.qty)}</div></div>`).join('')}<div style="text-align:right;font-weight:700;font-size:1.15rem;margin-top:16px;color:#c0392b;font-family:'Playfair Display',serif">Tổng: ${fmt(o.total)}</div></div>`;
+  document.body.appendChild(mask);
+}
+async function adminConfirm(id){try{await api(`/api/admin/orders/${id}/confirm`,{method:'POST'});toast('✅ Đã xác nhận đơn #'+id+' — user đã được thông báo');renderAdminOrders()}catch(e){toast('❌ '+e.message)}}
+async function adminCancel(id){if(!confirm('Hủy đơn #'+id+'?'))return;try{await api(`/api/admin/orders/${id}/cancel`,{method:'POST'});toast('Đã hủy — user đã được thông báo');renderAdminOrders()}catch(e){toast('❌ '+e.message)}}
+
+async function renderAdminProducts(){
+  const list=await api('/api/admin/products');
+  $('adminContent').innerHTML=`
+    <div class="admin-toolbar"><span style="color:#8a9a8a;font-weight:600">${list.length} sản phẩm</span><button class="btn btn-primary" onclick="openProductModal()">➕ Thêm sản phẩm</button></div>
+    <div style="overflow-x:auto"><table class="admin-table"><thead><tr><th>ID</th><th>Ảnh</th><th>Tên</th><th>Giá</th><th>Kho</th><th>Loại</th><th>Trạng thái</th><th>Hành động</th></tr></thead><tbody>
+    ${list.map(p=>`<tr>
+      <td><b>${p.id}</b></td>
+      <td style="width:60px">${isImg(p.icon)?`<img src="${p.icon}" style="width:44px;height:44px;object-fit:cover;border-radius:8px">`:`<span style="font-size:1.5rem">${p.icon||'🌿'}</span>`}</td>
+      <td>${p.name}</td>
+      <td style="color:#c0392b;font-weight:700">${fmt(p.price)}</td>
+      <td>${p.stock}</td>
+      <td><span style="background:#f2f7f0;color:#3a6b3a;padding:2px 8px;border-radius:6px;font-size:.78rem;font-weight:600">${p.category}</span></td>
+      <td>${p.is_active?'<span style="color:#3a6b3a">✅ Hiện</span>':'<span style="color:#b0b8b0">❌ Ẩn</span>'}</td>
+      <td><div class="admin-actions"><label class="btn-upload" title="Upload ảnh">📷<input type="file" accept="image/*" style="display:none" onchange="uploadImage('${p.id}',this)"></label><button class="btn-ghost" onclick='openProductModal(${JSON.stringify(p).replace(/'/g,"&#39;")})' title="Sửa">✏️</button><button class="btn-cancel" onclick="adminDelProduct('${p.id}')" title="Ẩn">🗑</button></div></td>
+    </tr>`).join('')}
+    </tbody></table></div>`;
+}
+
+function openProductModal(p){
+  const isNew=!p;
+  p=p||{id:'',name:'',description:'',price:'',old_price:'',drops:0,category:'new',stock:999};
+  const mask=document.createElement('div');mask.className='modal-mask show';
+  mask.innerHTML=`<div class="modal" style="max-width:520px"><button class="close" onclick="this.closest('.modal-mask').remove()">×</button><h2>${isNew?'Thêm':'Sửa'} sản phẩm</h2>
+    <input id="pId" placeholder="ID (vd: p7)" value="${p.id}" ${isNew?'':'disabled'}>
+    <input id="pName" placeholder="Tên sản phẩm" value="${p.name||''}">
+    <input id="pDesc" placeholder="Mô tả" value="${p.description||''}">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <input id="pPrice" type="number" placeholder="Giá bán" value="${p.price||''}">
+      <input id="pOld" type="number" placeholder="Giá cũ (tùy chọn)" value="${p.old_price||''}">
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <input id="pDrops" type="number" placeholder="Lượt tưới tặng" value="${p.drops||0}">
+      <input id="pStock" type="number" placeholder="Kho" value="${p.stock||999}">
+    </div>
+    <select id="pCat"><option value="new" ${p.category==='new'?'selected':''}>Mới</option><option value="best" ${p.category==='best'?'selected':''}>Bán chạy</option><option value="sale" ${p.category==='sale'?'selected':''}>Sale</option></select>
+    <button class="btn btn-primary" onclick="saveProduct(${isNew})">Lưu</button>
+  </div>`;
+  document.body.appendChild(mask);
+}
+async function saveProduct(isNew){
+  const body={id:$('pId').value.trim(),name:$('pName').value.trim(),description:$('pDesc').value.trim(),price:parseInt($('pPrice').value),old_price:parseInt($('pOld').value)||null,drops:parseInt($('pDrops').value)||0,category:$('pCat').value,stock:parseInt($('pStock').value)||999};
+  try{
+    if(isNew)await api('/api/admin/products',{method:'POST',body});
+    else await api('/api/admin/products/'+body.id,{method:'PUT',body:{...body,is_active:1}});
+    toast('✅ Đã lưu');document.querySelector('.modal-mask.show')?.remove();state.products=await api('/api/products');renderAdminProducts();
+  }catch(e){toast('❌ '+e.message)}
+}
+async function adminDelProduct(id){if(!confirm('Ẩn sản phẩm '+id+'?'))return;try{await api('/api/admin/products/'+id,{method:'DELETE'});toast('Đã ẩn');renderAdminProducts()}catch(e){toast('❌ '+e.message)}}
+async function uploadImage(productId,input){const file=input.files[0];if(!file)return;const fd=new FormData();fd.append('image',file);try{const res=await fetch(`/api/admin/products/${productId}/image`,{method:'POST',credentials:'same-origin',body:fd});const data=await res.json();if(!res.ok)throw new Error(data.error||'Upload thất bại');toast('✅ Đã upload');state.products=await api('/api/products');renderAdminProducts()}catch(e){toast('❌ '+e.message)}}
+
+async function renderAdminUsers(){
+  const list=await api('/api/admin/users');
+  $('adminContent').innerHTML=`
+    <div class="admin-toolbar"><span style="color:#8a9a8a;font-weight:600">${list.length} người dùng</span><button class="btn btn-ghost" onclick="renderAdminUsers()">🔄 Làm mới</button></div>
+    <div style="overflow-x:auto"><table class="admin-table"><thead><tr><th>ID</th><th>Email</th><th>Tên</th><th>Vai trò</th><th>Lượt tưới</th><th>Trạng thái</th><th>Hành động</th></tr></thead><tbody>
+    ${list.map(u=>`<tr>
+      <td>${u.id}</td>
+      <td>${u.email}</td>
+      <td>${u.name||'—'}</td>
+      <td>${u.role==='admin'?'<span style="color:#3a6b3a;font-weight:700">👑 Admin</span>':'👤 User'}</td>
+      <td>${u.drops}</td>
+      <td>${u.is_locked?'<span style="color:#c0392b">🔒 Khóa</span>':'<span style="color:#3a6b3a">✅</span>'}</td>
+      <td><div class="admin-actions"><button class="btn-ghost" onclick="toggleAdmin(${u.id})">${u.role==='admin'?'Hạ quyền':'Cấp admin'}</button>${u.role!=='admin'?`<button class="btn-cancel" onclick="toggleLock(${u.id})">${u.is_locked?'Mở khóa':'Khóa'}</button>`:''}</div></td>
+    </tr>`).join('')}
+    </tbody></table></div>`;
+}
+async function toggleAdmin(id){try{const r=await api(`/api/admin/users/${id}/toggle-admin`,{method:'POST'});toast('✅ Vai trò: '+r.role);renderAdminUsers()}catch(e){toast('❌ '+e.message)}}
+async function toggleLock(id){try{const r=await api(`/api/admin/users/${id}/toggle-lock`,{method:'POST'});toast(r.is_locked?'Đã khóa':'Đã mở khóa');renderAdminUsers()}catch(e){toast('❌ '+e.message)}}
+
+/* ============ AUTH ============ */
+function openAuth(mode){state.authMode=mode;const isLogin=mode==='login';$('authTitle').textContent=isLogin?'Đăng nhập':'Đăng ký';$('authError').textContent='';$('authFields').innerHTML=`${!isLogin?'<input id="aName" placeholder="Họ tên">':''}<input id="aEmail" type="email" placeholder="Email"><input id="aPassword" type="password" placeholder="Mật khẩu (tối thiểu 6 ký tự)">`;$('authSubmit').textContent=isLogin?'Đăng nhập':'Tạo tài khoản';$('authSwitch').innerHTML=isLogin?`Chưa có tài khoản? <a onclick="openAuth('register')">Đăng ký</a>`:`Đã có tài khoản? <a onclick="openAuth('login')">Đăng nhập</a>`;$('authModal').classList.add('show')}
+function closeAuth(){$('authModal').classList.remove('show')}
+async function submitAuth(){const isLogin=state.authMode==='login';const email=$('aEmail').value.trim();const password=$('aPassword').value;const name=$('aName')?$('aName').value.trim():'';$('authError').textContent='';try{if(isLogin){await api('/api/login',{method:'POST',body:{email,password}});state.user=await api('/api/me');toast('✅ Đăng nhập thành công!')}else{await api('/api/register',{method:'POST',body:{email,password,name}});state.user=await api('/api/me');toast('✅ Đăng ký thành công!')}closeAuth();renderHeader();loadNotifications();showPage(state.page==='garden'||state.page==='admin'||state.page==='profile'||state.page==='myorders'?state.page:'home')}catch(e){$('authError').textContent=e.message}}
+async function logout(){await api('/api/logout',{method:'POST'});state.user=null;state.notifCount=0;renderHeader();toast('Đã đăng xuất');showPage('home')}
+
+/* ============ CART ============ */
+function toggleCart(open){$('cartDrawer').classList.toggle('open',open);if(open)renderCart()}
+function addToCart(id){const p=state.products.find(x=>x.id===id);if(!p)return;const ex=state.cart.find(i=>i.id===id);if(ex)ex.qty++;else state.cart.push({id,name:p.name,price:p.price,icon:p.icon,qty:1,drops:p.drops});saveCart();toast(`Đã thêm "${p.name}"`)}
+function changeQty(id,delta){const item=state.cart.find(i=>i.id===id);if(!item)return;item.qty+=delta;if(item.qty<=0)state.cart=state.cart.filter(i=>i.id!==id);saveCart();renderCart()}
+function renderCart(){const body=$('cartBody'),foot=$('cartFoot');if(!state.cart.length){body.innerHTML='<div class="cart-empty"><div class="big">🛒</div>Giỏ hàng trống</div>';foot.innerHTML='';return}body.innerHTML=state.cart.map(i=>`<div class="cart-item"><div class="ci-icon">${isImg(i.icon)?`<img src="${i.icon}" style="width:52px;height:52px;object-fit:cover;border-radius:12px">`:(i.icon||'🌿')}</div><div class="ci-info"><h4>${i.name}</h4><div class="price">${fmt(i.price)}</div></div><div class="qty-ctrl"><button onclick="changeQty('${i.id}',-1)">−</button><span>${i.qty}</span><button onclick="changeQty('${i.id}',1)">+</button></div></div>`).join('');const total=state.cart.reduce((s,i)=>s+i.price*i.qty,0);foot.innerHTML=`<div class="total"><span>Tổng cộng</span><span style="color:#c0392b">${fmt(total)}</span></div><button class="btn btn-primary" style="width:100%;padding:12px;justify-content:center" onclick="checkout()">Thanh toán</button>`}
+async function checkout(){if(!state.user){toast('Vui lòng đăng nhập');openAuth('login');return}if(!state.cart.length)return;const name=prompt('Tên người nhận:');if(!name)return;const phone=prompt('Số điện thoại:');if(!phone)return;const address=prompt('Địa chỉ:');if(!address)return;try{const r=await api('/api/orders',{method:'POST',body:{items:state.cart.map(i=>({id:i.id,qty:i.qty})),shipping:{name,phone,address},payment_method:'cod'}});state.cart=[];saveCart();renderCart();toggleCart(false);toast(`✅ Đặt hàng thành công! Mã đơn #${r.order_id}`);showPage('myorders')}catch(e){toast('❌ '+e.message)}}
+
+/* ============ ROUTING ============ */
+function showPage(page,param){state.page=page;window.scrollTo({top:0,behavior:'smooth'});if(page==='home')renderHome();else if(page==='detail')renderDetail(param);else if(page==='garden')renderGarden();else if(page==='admin')renderAdmin();else if(page==='myorders')renderMyOrders();else if(page==='profile')renderProfile()}
+function scrollToId(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'})}
+
+(async function init(){
+  try{state.products=await api('/api/products')}catch(e){console.error(e)}
+  try{state.user=await api('/api/me')}catch{state.user=null}
+  renderHeader();renderHome();renderCart();
+  await loadNotifications();
+  setInterval(async()=>{
+    if(!state.user)return;
+    await loadNotifications();
+    if(state.page==='myorders')await renderMyOrders();
+    if(state.page==='garden')await renderGarden();
+  },5000);
+})();
+</script>
+</body>
+</html>

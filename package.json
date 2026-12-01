@@ -1,0 +1,24 @@
+{
+    "name": "co-mem-shop",
+    "version": "1.0.0",
+    "description": "Cỏ Mềm - TMĐT + game tưới cây gây rừng (nguyên mẫu)",
+    "main": "server.js",
+    "scripts": {
+        "start": "node server.js"
+    },
+    "dependencies": {
+        "bcryptjs": "^2.4.3",
+        "better-sqlite3": "^11.3.0",
+        "cookie-parser": "^1.4.6",
+        "express": "^4.19.2",
+        "jsonwebtoken": "^9.0.2",
+        "multer": "^2.5.0"
+    },
+    "devDependencies": {
+        "@eslint-react/eslint-plugin": "^5.30.7",
+        "@eslint/js": "^10.0.1",
+        "eslint": "^10.16.0",
+        "globals": "^17.14.0",
+        "typescript-eslint": "^8.74.0"
+    }
+}
