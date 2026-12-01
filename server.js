@@ -92,7 +92,7 @@ try {
     if (!uCols.includes('drops')) db.exec('ALTER TABLE users ADD COLUMN drops INTEGER DEFAULT 5');
     if (!uCols.includes('points')) db.exec('ALTER TABLE users ADD COLUMN points INTEGER DEFAULT 0');
     if (!uCols.includes('is_locked')) db.exec('ALTER TABLE users ADD COLUMN is_locked INTEGER DEFAULT 0');
-} catch {}
+} catch
 
 if (db.prepare('SELECT COUNT(*) AS c FROM products').get().c === 0) {
     const insert = db.prepare('INSERT INTO products (id,name,description,price,old_price,drops,icon,category) VALUES (?,?,?,?,?,?,?,?)');
@@ -122,7 +122,7 @@ function authMiddleware(req, res, next) {
 }
 
 function adminOnly(req, res, next) {
-    if (req.user?.role !== 'admin') return res.status(403).json({ error: 'Không có quyền' });
+    if (req.user ? .role !== 'admin') return res.status(403).json({ error: 'Không có quyền' });
     next();
 }
 
@@ -190,8 +190,10 @@ app.post('/api/login', (req, res) => {
     res.json({ ok: true, user: { id: user.id, email: user.email, name: user.name, role: user.role } });
 });
 
-app.post('/api/logout', (req, res) => { res.clearCookie('token');
-    res.json({ ok: true }); });
+app.post('/api/logout', (req, res) => {
+    res.clearCookie('token');
+    res.json({ ok: true });
+});
 
 app.get('/api/me', authMiddleware, (req, res) => {
     const u = db.prepare('SELECT id,email,name,phone,address,role,drops,points FROM users WHERE id=?').get(req.user.id);
@@ -236,10 +238,14 @@ app.get('/api/products', (req, res) => {
     const { category, q, sort } = req.query;
     let sql = 'SELECT * FROM products WHERE is_active=1';
     const params = [];
-    if (category) { sql += ' AND category=?';
-        params.push(category); }
-    if (q) { sql += ' AND name LIKE ?';
-        params.push('%' + q + '%'); }
+    if (category) {
+        sql += ' AND category=?';
+        params.push(category);
+    }
+    if (q) {
+        sql += ' AND name LIKE ?';
+        params.push('%' + q + '%');
+    }
     if (sort === 'price_asc') sql += ' ORDER BY price ASC';
     else if (sort === 'price_desc') sql += ' ORDER BY price DESC';
     else sql += ' ORDER BY rowid DESC';
@@ -256,7 +262,7 @@ app.get('/api/products/:id', (req, res) => {
 app.post('/api/orders', authMiddleware, (req, res) => {
     const { items, shipping, payment_method } = req.body || {};
     if (!Array.isArray(items) || items.length === 0) return res.status(400).json({ error: 'Giỏ hàng trống' });
-    if (!shipping ?.name || !shipping ?.phone || !shipping ?.address) return res.status(400).json({ error: 'Thiếu thông tin giao hàng' });
+    if (!shipping ? .name || !shipping ? .phone || !shipping ? .address) return res.status(400).json({ error: 'Thiếu thông tin giao hàng' });
     const productStmt = db.prepare('SELECT * FROM products WHERE id=? AND is_active=1');
     let total = 0,
         totalDrops = 0;
@@ -275,8 +281,10 @@ app.post('/api/orders', authMiddleware, (req, res) => {
         const orderId = info.lastInsertRowid;
         const insItem = db.prepare('INSERT INTO order_items (order_id,product_id,product_name,price,qty,drops_per_unit) VALUES (?,?,?,?,?,?)');
         const decStock = db.prepare('UPDATE products SET stock = stock - ? WHERE id=?');
-        resolved.forEach(({ p, qty }) => { insItem.run(orderId, p.id, p.name, p.price, qty, p.drops);
-            decStock.run(qty, p.id); });
+        resolved.forEach(({ p, qty }) => {
+            insItem.run(orderId, p.id, p.name, p.price, qty, p.drops);
+            decStock.run(qty, p.id);
+        });
         addLog(req.user.id, `🛒 Đã tạo đơn hàng #${orderId} — chờ xác nhận thanh toán.`);
         return orderId;
     });
@@ -347,10 +355,14 @@ app.post('/api/garden/:id/water', authMiddleware, (req, res) => {
             completed = false;
         if (water_in_stage >= stage.need) {
             water_in_stage = 0;
-            if (stage_index < STAGES.length - 1) { stage_index++;
+            if (stage_index < STAGES.length - 1) {
+                stage_index++;
                 message = `🌿 ${tree.tree_name} đã phát triển thành ${STAGES[stage_index].name}!`;
-                level = 'up'; } else { water_in_stage = stage.need;
-                message = `🌳 ${tree.tree_name} đã là cây trưởng thành hoàn chỉnh!`; }
+                level = 'up';
+            } else {
+                water_in_stage = stage.need;
+                message = `🌳 ${tree.tree_name} đã là cây trưởng thành hoàn chỉnh!`;
+            }
         } else {
             message = `💧 Tưới nước cho ${tree.tree_name} (+1 giọt). ${water_in_stage}/${stage.need} giọt để lên "${STAGES[Math.min(stage_index + 1, STAGES.length - 1)].name}".`;
         }
